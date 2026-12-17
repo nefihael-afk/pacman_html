@@ -10,7 +10,9 @@
       margin: 0;
       padding: 0;
     }
-    body {
+    html, body {
+      width: 100%;
+      min-height: 100vh;
       background-color: #050608;
       color: #ffffff;
       font-family: 'Courier New', Courier, monospace;
@@ -18,51 +20,205 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
       user-select: none;
-      padding: 10px 0;
+      overflow-x: hidden;
+      padding: 6px;
     }
     .arcade-cabinet {
       display: flex;
       flex-direction: column;
       align-items: center;
       background: #050608;
+      width: 100%;
+      max-width: 588px;
+    }
+    .stage-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 588px;
+      border: 2px solid #2434ff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 24px rgba(36, 52, 255, 0.25);
     }
     canvas {
       display: block;
+      width: 100%;
+      max-width: 588px;
+      height: auto;
       background-color: #050608;
       image-rendering: pixelated;
       image-rendering: crisp-edges;
+      outline: none;
     }
-    .controls-bar {
-      width: 588px;
+    .start-menu-overlay {
+      position: absolute;
+      top: 52.5%;
+      left: 50%;
+      transform: translateX(-50%);
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      width: 82%;
+      max-width: 390px;
+      z-index: 5;
+    }
+    .mode-btn {
+      width: 100%;
+      padding: 11px 16px;
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .mode-btn:hover {
+      transform: scale(1.03);
+    }
+    .btn-solo {
+      background: #ffea00;
+      color: #050608;
+      border: 3px solid #ff7300;
+      box-shadow: 0 0 16px rgba(255, 234, 0, 0.45), inset 0 -3px 0 #c99a00;
+    }
+    .btn-comp {
+      background: #00e5ff;
+      color: #050608;
+      border: 3px solid #2434ff;
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.45), inset 0 -3px 0 #008ca3;
+    }
+    .name-modal {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 6, 12, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      padding: 20px;
+    }
+    .name-card {
+      width: 100%;
+      max-width: 380px;
+      background: #0b0f26;
+      border: 3px solid #00e5ff;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.35);
+    }
+    .name-card h3 {
+      color: #ffea00;
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+    .name-card p {
+      color: #cfd8dc;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .name-card input {
+      width: 100%;
+      padding: 10px 12px;
+      background: #050608;
+      border: 2px solid #2434ff;
+      border-radius: 6px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: bold;
+      text-align: center;
+      text-transform: uppercase;
+      outline: none;
+      margin-bottom: 14px;
+    }
+    .name-card input:focus {
+      border-color: #00e5ff;
+    }
+    .name-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    .gameover-actions {
+      position: absolute;
+      top: 59%;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
       align-items: center;
       gap: 10px;
+      width: 82%;
+      max-width: 360px;
+      z-index: 6;
+    }
+    .rank-result-box {
+      width: 100%;
+      background: #0b0f26;
+      border: 2px solid #00e5ff;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      font-size: 13px;
+      color: #ffffff;
+      line-height: 1.45;
+    }
+    .rank-result-box strong {
+      color: #ffea00;
+    }
+    .gameover-btn-row {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      justify-content: center;
+    }
+    .gameover-btn-row button {
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .controls-bar {
+      width: 100%;
+      max-width: 588px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
       margin-top: 8px;
-      padding: 8px 14px;
+      padding: 8px 12px;
       background: #0a0c1c;
       border: 2px solid #2434ff;
       border-radius: 6px;
-      font-size: 13px;
+      font-size: 12px;
       color: #cfd8dc;
     }
     .btn-group {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
+      flex-wrap: wrap;
     }
     button {
       background: #2434ff;
       color: #ffffff;
       border: 1px solid #8b96ff;
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 4px;
       font-family: inherit;
       font-weight: bold;
       cursor: pointer;
       white-space: nowrap;
+      font-size: 12px;
     }
     button:hover {
       background: #4250ff;
@@ -80,16 +236,58 @@
       border-color: #ffffff;
       color: #000000;
     }
+    button.sound-btn {
+      background: #1a1033;
+      border-color: #b388ff;
+      color: #e0c7ff;
+    }
+    button.sound-btn.muted {
+      background: #2b1117;
+      border-color: #ff5252;
+      color: #ff8a80;
+    }
   </style>
 </head>
 <body>
   <div class="arcade-cabinet">
-    <canvas id="gameCanvas" width="588" height="728"></canvas>
+    <div class="stage-wrapper">
+      <canvas id="gameCanvas" width="588" height="728" tabindex="0"></canvas>
+
+      <!-- Dos botones en la pantalla de inicio -->
+      <div id="startMenu" class="start-menu-overlay">
+        <button id="playSoloBtn" class="mode-btn btn-solo" type="button">GAME OVER (SOLO)</button>
+        <button id="playCompBtn" class="mode-btn btn-comp" type="button">GAME OVER COMPETITIVO</button>
+      </div>
+
+      <!-- Modal para pedir nombre de usuario en modo competitivo -->
+      <div id="nameModal" class="name-modal hidden">
+        <div class="name-card">
+          <h3>MODO COMPETITIVO</h3>
+          <p>Escribe tu nombre de usuario para entrar a la tabla de posiciones:</p>
+          <input id="playerNameInput" type="text" maxlength="12" placeholder="TU NOMBRE..." autocomplete="off" />
+          <div class="name-actions">
+            <button id="confirmNameBtn" class="mode-btn btn-comp" style="width:auto;padding:9px 18px;font-size:14px;" type="button">ENTRAR</button>
+            <button id="cancelNameBtn" class="pause-btn" type="button">CANCELAR</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menú de Game Over con puesto alcanzado -->
+      <div id="gameOverMenu" class="gameover-actions hidden">
+        <div id="rankResultBox" class="rank-result-box hidden"></div>
+        <div class="gameover-btn-row">
+          <button id="retryBtn" type="button">JUGAR DE NUEVO</button>
+          <button id="homeBtn" class="pause-btn" type="button">INICIO</button>
+        </div>
+      </div>
+    </div>
+
     <div class="controls-bar">
       <div>Mover: <strong>W A S D</strong> / <strong>Flechas</strong></div>
       <div class="btn-group">
-        <button id="pauseBtn" class="pause-btn">Pausar (P)</button>
-        <button id="restartBtn">Nueva Partida</button>
+        <button id="soundBtn" class="sound-btn" type="button">Sonido: ON</button>
+        <button id="pauseBtn" class="pause-btn" type="button">Pausar (P)</button>
+        <button id="restartBtn" type="button">Nueva Partida</button>
       </div>
     </div>
   </div>
@@ -99,7 +297,239 @@
     const ctx = canvas.getContext('2d');
     const restartBtn = document.getElementById('restartBtn');
     const pauseBtn = document.getElementById('pauseBtn');
+    const soundBtn = document.getElementById('soundBtn');
+    const startMenu = document.getElementById('startMenu');
+    const playSoloBtn = document.getElementById('playSoloBtn');
+    const playCompBtn = document.getElementById('playCompBtn');
+    const nameModal = document.getElementById('nameModal');
+    const playerNameInput = document.getElementById('playerNameInput');
+    const confirmNameBtn = document.getElementById('confirmNameBtn');
+    const cancelNameBtn = document.getElementById('cancelNameBtn');
+    const gameOverMenu = document.getElementById('gameOverMenu');
+    const rankResultBox = document.getElementById('rankResultBox');
+    const retryBtn = document.getElementById('retryBtn');
+    const homeBtn = document.getElementById('homeBtn');
 
+    // =========================================================
+    // SISTEMA DE SONIDO ARCADE ORIGINAL (WEB AUDIO API)
+    // =========================================================
+    let audioCtx = null;
+    let soundEnabled = true;
+    let introMusicTimer = null;
+    let sirenTimer = null;
+    let sirenToggle = false;
+    let wakaToggle = false;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = 'square', volume = 0.08, delay = 0, slideTo = null) {
+      if (!soundEnabled) return;
+      const ac = ensureAudio();
+      if (!ac) return;
+      const now = ac.currentTime + delay;
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (slideTo !== null) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), now + duration);
+      }
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(volume, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    // Melodía icónica original de inicio de Pac-Man
+    function playIntroMusic() {
+      if (!soundEnabled || state !== 'START') return;
+      const seq = [
+        [493.88, 0.12], [987.77, 0.12], [739.99, 0.12], [622.25, 0.12],
+        [987.77, 0.09], [739.99, 0.18], [622.25, 0.22],
+        [523.25, 0.12], [1046.50, 0.12], [783.99, 0.12], [659.25, 0.12],
+        [1046.50, 0.09], [783.99, 0.18], [659.25, 0.22],
+        [493.88, 0.12], [987.77, 0.12], [739.99, 0.12], [622.25, 0.12],
+        [987.77, 0.09], [739.99, 0.18], [622.25, 0.22],
+        [622.25, 0.08], [659.25, 0.08], [698.46, 0.14],
+        [698.46, 0.08], [739.99, 0.08], [783.99, 0.14],
+        [783.99, 0.08], [830.61, 0.08], [880.00, 0.14], [987.77, 0.28]
+      ];
+      let t = 0;
+      for (const [f, d] of seq) {
+        playTone(f, d * 0.9, 'square', 0.055, t);
+        playTone(f * 0.5, d * 0.9, 'triangle', 0.04, t);
+        t += d;
+      }
+      clearTimeout(introMusicTimer);
+      introMusicTimer = setTimeout(() => {
+        if (state === 'START' && soundEnabled) playIntroMusic();
+      }, (t + 2.2) * 1000);
+    }
+
+    function stopIntroMusic() {
+      clearTimeout(introMusicTimer);
+      introMusicTimer = null;
+    }
+
+    // Sonido clásico waka-waka al comer puntos
+    function playWakaSound() {
+      wakaToggle = !wakaToggle;
+      if (wakaToggle) {
+        playTone(320, 0.09, 'triangle', 0.09, 0, 520);
+      } else {
+        playTone(460, 0.09, 'triangle', 0.09, 0, 260);
+      }
+    }
+
+    function playPowerPelletSound() {
+      playTone(220, 0.22, 'sawtooth', 0.08, 0, 680);
+    }
+
+    function playEatFruitSound() {
+      playTone(587.33, 0.08, 'square', 0.07, 0);
+      playTone(880.00, 0.08, 'square', 0.07, 0.08);
+      playTone(1174.66, 0.14, 'square', 0.07, 0.16);
+    }
+
+    function playEatGhostSound() {
+      playTone(280, 0.18, 'sawtooth', 0.09, 0, 960);
+      playTone(520, 0.18, 'square', 0.06, 0.08, 1280);
+    }
+
+    // Sonido clásico cuando Pac-Man muere
+    function playDeathSound() {
+      const notes = [520, 490, 460, 430, 400, 360, 320, 280, 240, 200, 160];
+      notes.forEach((f, i) => {
+        playTone(f, 0.08, 'sawtooth', 0.07, i * 0.08, f - 25);
+      });
+      playTone(140, 0.22, 'triangle', 0.08, notes.length * 0.08, 90);
+    }
+
+    // Sonido cuando revive / inicia ronda
+    function playReviveSound() {
+      playTone(330, 0.1, 'square', 0.06, 0);
+      playTone(440, 0.1, 'square', 0.06, 0.1);
+      playTone(554, 0.1, 'square', 0.06, 0.2);
+      playTone(659, 0.22, 'square', 0.07, 0.3);
+    }
+
+    // Sirena de fondo de los fantasmas durante la partida
+    function startGhostSiren() {
+      stopGhostSiren();
+      sirenTimer = setInterval(() => {
+        if (!soundEnabled || state !== 'PLAYING') return;
+        sirenToggle = !sirenToggle;
+        if (frightTimer > 0) {
+          playTone(sirenToggle ? 240 : 190, 0.16, 'triangle', 0.045, 0, sirenToggle ? 180 : 250);
+        } else {
+          const pitchBoost = Math.min(180, (level - 1) * 20);
+          playTone(sirenToggle ? 180 + pitchBoost : 250 + pitchBoost, 0.2, 'sine', 0.035);
+        }
+      }, 240);
+    }
+
+    function stopGhostSiren() {
+      if (sirenTimer) {
+        clearInterval(sirenTimer);
+        sirenTimer = null;
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      soundBtn.textContent = soundEnabled ? 'Sonido: ON' : 'Sonido: OFF';
+      soundBtn.classList.toggle('muted', !soundEnabled);
+      if (soundEnabled) {
+        ensureAudio();
+        if (state === 'START') playIntroMusic();
+        if (state === 'PLAYING') startGhostSiren();
+      } else {
+        stopIntroMusic();
+        stopGhostSiren();
+      }
+      canvas.focus();
+    }
+
+    // Desbloquea el audio con el primer clic del jugador en OneCompiler
+    document.body.addEventListener('pointerdown', () => {
+      ensureAudio();
+      if (state === 'START' && !introMusicTimer && soundEnabled) {
+        playIntroMusic();
+      }
+    }, { once: false });
+
+    // =========================================================
+    // TABLA DE POSICIONES (LEADERBOARD) EN LOCALSTORAGE
+    // =========================================================
+    const LEADERBOARD_KEY = 'pacman_arcade_leaderboard_v1';
+    const DEFAULT_LEADERBOARD = [
+      { name: 'ANGEL',  score: 122695, level: 9 },
+      { name: 'PRO_MX', score: 48500,  level: 5 },
+      { name: 'BLINKY', score: 26400,  level: 4 },
+      { name: 'PAC_99', score: 15800,  level: 3 },
+      { name: 'RETRO',  score: 8400,   level: 2 }
+    ];
+
+    function loadLeaderboard() {
+      try {
+        const raw = localStorage.getItem(LEADERBOARD_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed.sort((a, b) => b.score - a.score);
+          }
+        }
+      } catch (e) {}
+      return DEFAULT_LEADERBOARD.map(entry => ({ ...entry }));
+    }
+
+    function saveLeaderboard(list) {
+      try {
+        localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    let leaderboard = loadLeaderboard();
+    let highScore = leaderboard[0] ? leaderboard[0].score : 122695;
+    let gameMode = 'SOLO'; // 'SOLO' | 'COMPETITIVE'
+    let currentPlayerName = 'JUGADOR';
+    let lastPlayerRank = null;
+
+    function registerCompetitiveScore(name, finalScore, finalLevel) {
+      const cleanName = (name || 'ANONIMO').trim().toUpperCase().slice(0, 12) || 'ANONIMO';
+      const entry = {
+        name: cleanName,
+        score: finalScore,
+        level: finalLevel,
+        id: Date.now() + '-' + Math.random().toString(16).slice(2)
+      };
+      leaderboard.push(entry);
+      leaderboard.sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return b.level - a.level;
+      });
+      const rank = leaderboard.findIndex(item => item.id === entry.id) + 1;
+      leaderboard = leaderboard.slice(0, 12);
+      highScore = leaderboard[0].score;
+      saveLeaderboard(leaderboard);
+      return rank;
+    }
+
+    // =========================================================
+    // CONFIGURACIÓN DEL LABERINTO Y SPRITES
+    // =========================================================
     const TILE = 28;
     const COLS = 21;
     const ROWS = 24;
@@ -283,13 +713,12 @@
     let map = [];
     let score = 0;
     let nextExtraLifeScore = EXTRA_LIFE_STEP;
-    let highScore = Number(localStorage.getItem('pacman_pixel_highscore')) || 122695;
     let lives = 5;
     let level = 1;
     let pelletsLeft = 0;
     let totalPellets = 0;
 
-    let state = 'READY';
+    let state = 'START';
     let stateBeforePause = 'PLAYING';
     let stateTimer = 1.4;
     let eatenGhostBanner = null;
@@ -300,9 +729,9 @@
     let frightTimer = 0;
     let ghostCombo = 0;
     let animClock = 0;
+    let titleDemoClock = 0;
     let lastTimestamp = 0;
 
-    // Todas las frutas disponibles en la barra superior de este nivel
     let levelFruitPool = [];
     let activeFruit = null;
     let fruitSpawnsDone = 0;
@@ -328,7 +757,22 @@
 
     let ghosts = [];
 
-    function updatePauseButtonUI() {
+    function syncOverlayUI() {
+      startMenu.classList.toggle('hidden', state !== 'START');
+      gameOverMenu.classList.toggle('hidden', state !== 'GAMEOVER');
+      pauseBtn.disabled = (state === 'START' || state === 'GAMEOVER');
+
+      if (state === 'GAMEOVER') {
+        if (gameMode === 'COMPETITIVE' && lastPlayerRank !== null) {
+          rankResultBox.classList.remove('hidden');
+          rankResultBox.innerHTML =
+            `MODO COMPETITIVO — <strong>${currentPlayerName}</strong><br>` +
+            `Quedaste en el puesto <strong>#${lastPlayerRank}</strong> · Nivel <strong>${level}</strong> · <strong>${score} pts</strong>`;
+        } else {
+          rankResultBox.classList.add('hidden');
+        }
+      }
+
       if (state === 'PAUSED') {
         pauseBtn.textContent = 'Reanudar (P)';
         pauseBtn.classList.add('active');
@@ -339,14 +783,33 @@
     }
 
     function togglePause() {
-      if (state === 'GAMEOVER' || state === 'LEVEL_CLEAR') return;
+      if (state === 'START' || state === 'GAMEOVER' || state === 'LEVEL_CLEAR') return;
       if (state === 'PAUSED') {
         state = stateBeforePause;
+        if (state === 'PLAYING') startGhostSiren();
       } else {
         stateBeforePause = state;
         state = 'PAUSED';
+        stopGhostSiren();
       }
-      updatePauseButtonUI();
+      syncOverlayUI();
+      canvas.focus();
+    }
+
+    function goToStartScreen() {
+      stopGhostSiren();
+      state = 'START';
+      titleDemoClock = 0;
+      nameModal.classList.add('hidden');
+      syncOverlayUI();
+      if (soundEnabled) playIntroMusic();
+    }
+
+    function openCompetitiveModal() {
+      ensureAudio();
+      nameModal.classList.remove('hidden');
+      playerNameInput.value = currentPlayerName !== 'JUGADOR' ? currentPlayerName : '';
+      setTimeout(() => playerNameInput.focus(), 50);
     }
 
     function getLevelDifficulty() {
@@ -361,7 +824,6 @@
       };
     }
 
-    // Elige aleatoriamente entre las frutas que siguen en la barra superior
     function pickRandomFruitFromPool() {
       if (levelFruitPool.length === 0) return null;
       const idx = Math.floor(Math.random() * levelFruitPool.length);
@@ -376,14 +838,13 @@
       }));
       totalPellets = pelletsLeft;
 
-      // Coloca todas las frutas de referencia en la barra superior
       levelFruitPool = FRUIT_TYPES.map(f => ({ ...f }));
       activeFruit = null;
       fruitSpawnsDone = 0;
       fruitCooldown = 0;
     }
 
-    function resetPositions(showReady = true) {
+    function resetPositions(showReady = true, isRevive = false) {
       const diff = getLevelDifficulty();
       pacman.px = 10 * TILE + TILE / 2;
       pacman.py = 18 * TILE + TILE / 2;
@@ -416,14 +877,21 @@
 
       if (showReady) {
         state = 'READY';
-        stateTimer = 1.3;
+        stateTimer = 1.25;
+        stopGhostSiren();
+        if (isRevive) playReviveSound();
       } else {
         state = 'PLAYING';
+        startGhostSiren();
       }
-      updatePauseButtonUI();
+      syncOverlayUI();
     }
 
-    function startNewGame() {
+    function startNewGame(mode = gameMode) {
+      ensureAudio();
+      stopIntroMusic();
+      gameMode = mode;
+      lastPlayerRank = null;
       score = 0;
       nextExtraLifeScore = EXTRA_LIFE_STEP;
       lives = 5;
@@ -431,21 +899,22 @@
       floatingScores = [];
       phaseTime = 0;
       phaseMode = 'SCATTER';
+      nameModal.classList.add('hidden');
       buildLevelMap();
-      resetPositions(true);
+      resetPositions(true, true);
+      canvas.focus();
     }
 
-    // Suma puntos, restaura/agrega +1 vida cada 4000 puntos y crea flotantes
     function addScore(pts, gridX = null, gridY = null, color = '#ffffff') {
       score += pts;
       if (score > highScore) {
         highScore = score;
-        localStorage.setItem('pacman_pixel_highscore', String(highScore));
       }
 
       while (score >= nextExtraLifeScore) {
         lives++;
         nextExtraLifeScore += EXTRA_LIFE_STEP;
+        playReviveSound();
         floatingScores.push({
           text: '+1 VIDA',
           x: pacman.px,
@@ -579,9 +1048,7 @@
       if (ghost.eaten) return { x: 10, y: 10 };
       if (phaseMode === 'SCATTER') return ghost.scatter;
 
-      if (idx === 0) {
-        return { x: px, y: py };
-      }
+      if (idx === 0) return { x: px, y: py };
       if (idx === 1) {
         return {
           x: Math.max(1, Math.min(COLS - 2, px + pacman.lastFacing.x * 4)),
@@ -720,9 +1187,7 @@
     }
 
     function updateFruitSpawns(dt) {
-      if (fruitCooldown > 0) {
-        fruitCooldown -= dt;
-      }
+      if (fruitCooldown > 0) fruitCooldown -= dt;
 
       if (activeFruit) {
         activeFruit.timer -= dt;
@@ -780,10 +1245,12 @@
           map[py][px] = 3;
           pelletsLeft--;
           addScore(10);
+          playWakaSound();
         } else if (cell === 2) {
           map[py][px] = 3;
           pelletsLeft--;
           addScore(50);
+          playPowerPelletSound();
           frightTimer = diff.frightDuration;
           ghostCombo = 0;
           ghosts.forEach(g => {
@@ -803,8 +1270,8 @@
           const pts = activeFruit.cfg.points;
           const eatenId = activeFruit.cfg.id;
           addScore(pts, activeFruit.x, activeFruit.y, '#00ff88');
+          playEatFruitSound();
           activeFruit = null;
-          // Quita la fruta comida de la barra superior
           levelFruitPool = levelFruitPool.filter(f => f.id !== eatenId);
           fruitCooldown = 5.0;
         }
@@ -813,7 +1280,9 @@
       if (pelletsLeft <= 0) {
         state = 'LEVEL_CLEAR';
         stateTimer = 2.0;
-        updatePauseButtonUI();
+        stopGhostSiren();
+        playReviveSound();
+        syncOverlayUI();
         return;
       }
 
@@ -826,6 +1295,7 @@
             ghostCombo++;
             const bonus = 200 * Math.pow(2, ghostCombo - 1);
             addScore(bonus);
+            playEatGhostSound();
             eatenGhostBanner = {
               points: bonus,
               x: ghost.px,
@@ -836,12 +1306,17 @@
             return;
           } else if (!ghost.eaten) {
             lives--;
+            stopGhostSiren();
+            playDeathSound();
             if (lives <= 0) {
               lives = 0;
+              if (gameMode === 'COMPETITIVE') {
+                lastPlayerRank = registerCompetitiveScore(currentPlayerName, score, level);
+              }
               state = 'GAMEOVER';
-              updatePauseButtonUI();
+              syncOverlayUI();
             } else {
-              resetPositions(true);
+              resetPositions(true, true);
             }
             break;
           }
@@ -872,6 +1347,136 @@
       }
     }
 
+    // Pantalla de inicio con Logo Arcade, Tabla de Posiciones ordenada, 2 modos y animación
+    function drawStartScreen() {
+      ctx.fillStyle = '#050608';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = '#2638ff';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
+      ctx.strokeStyle = '#131d8c';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(22, 22, canvas.width - 44, canvas.height - 44);
+
+      const cx = canvas.width / 2;
+      const titleY = 90;
+
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '900 74px "Arial Black", "Courier New", sans-serif';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 12;
+      ctx.strokeStyle = '#ff3d00';
+      ctx.strokeText('PAC-MAN', cx, titleY + 4);
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = '#0a0c2a';
+      ctx.strokeText('PAC-MAN', cx, titleY);
+
+      const grad = ctx.createLinearGradient(0, titleY - 34, 0, titleY + 34);
+      grad.addColorStop(0, '#fff770');
+      grad.addColorStop(0.5, '#ffea00');
+      grad.addColorStop(1, '#ffb300');
+      ctx.fillStyle = grad;
+      ctx.fillText('PAC-MAN', cx, titleY);
+      ctx.restore();
+
+      // Tabla de clasificación (ordenados de mayor a menor puntaje)
+      const tableX = 48;
+      const tableY = 148;
+      const tableW = canvas.width - 96;
+      const tableH = 166;
+      ctx.fillStyle = '#0b0f26';
+      ctx.fillRect(tableX, tableY, tableW, tableH);
+      ctx.strokeStyle = '#2638ff';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(tableX, tableY, tableW, tableH);
+
+      ctx.font = 'bold 14px "Courier New", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffeb3b';
+      ctx.fillText('TOP PUNTAJES Y COMPETENCIA', cx, tableY + 18);
+
+      ctx.font = 'bold 12px "Courier New", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#00e5ff';
+      ctx.fillText('PUESTO', tableX + 16, tableY + 40);
+      ctx.fillText('JUGADOR', tableX + 94, tableY + 40);
+      ctx.fillText('PUNTOS', tableX + 260, tableY + 40);
+      ctx.fillText('NIVEL', tableX + 390, tableY + 40);
+
+      const topRows = leaderboard.slice(0, 5);
+      topRows.forEach((row, idx) => {
+        const ry = tableY + 64 + idx * 21;
+        ctx.fillStyle = idx === 0 ? '#ffea00' : (idx === 1 ? '#e0e7ff' : (idx === 2 ? '#ffb852' : '#cfd8dc'));
+        ctx.fillText(`#${idx + 1}`, tableX + 24, ry);
+        ctx.fillText(row.name.slice(0, 12), tableX + 94, ry);
+        ctx.fillText(String(row.score), tableX + 260, ry);
+        ctx.fillText(`NV.${row.level}`, tableX + 396, ry);
+      });
+
+      // Controles del juego justo debajo de la lista de puntajes
+      ctx.font = 'bold 13px "Courier New", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#00e5ff';
+      ctx.fillText('CONTROLES: W A S D / FLECHAS   |   PAUSA: P   |   +1 VIDA C/ 4000', cx, 338);
+
+      // Pista inferior de animación en bucle
+      const trackY = 602;
+      ctx.fillStyle = '#090b18';
+      ctx.fillRect(36, trackY - 50, canvas.width - 72, 100);
+      ctx.strokeStyle = '#2638ff';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(36, trackY - 50, canvas.width - 72, 100);
+
+      const ghostFrame = Math.floor(titleDemoClock * 8) % 2 === 0 ? SPRITE_GHOST_1 : SPRITE_GHOST_2;
+      const mouth = Math.abs(Math.sin(titleDemoClock * 13));
+      const cycle = titleDemoClock % 10;
+      const spacing = 46;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(38, trackY - 48, canvas.width - 76, 96);
+      ctx.clip();
+
+      if (cycle < 5) {
+        const p = cycle / 5;
+        const pacX = (canvas.width + 60) - p * (canvas.width + 320);
+        for (let dx = 60; dx < canvas.width - 50; dx += 36) {
+          if (dx < pacX - 18) {
+            ctx.fillStyle = '#f5a623';
+            ctx.fillRect(dx, trackY - 3, 6, 6);
+          }
+        }
+        drawPacmanSprite(pacX, trackY, DIRS.LEFT, mouth, 15, 2.5);
+        GHOST_BASE.forEach((g, idx) => {
+          drawPixelMatrix(ghostFrame, pacX + 58 + idx * spacing, trackY, 2.5, {
+            X: g.color,
+            W: '#ffffff',
+            B: '#1525c7'
+          });
+        });
+      } else {
+        const p = (cycle - 5) / 5;
+        const pacX = -260 + p * (canvas.width + 340);
+        drawPacmanSprite(pacX, trackY, DIRS.RIGHT, mouth, 15, 2.5);
+        GHOST_BASE.forEach((g, idx) => {
+          drawPixelMatrix(SPRITE_FRIGHT, pacX + 68 + idx * spacing, trackY, 2.5, {
+            X: '#1b2cff',
+            Y: '#ffeb3b'
+          });
+        });
+      }
+      ctx.restore();
+
+      if (Math.floor(titleDemoClock * 2.5) % 2 === 0) {
+        ctx.font = 'bold 12px "Courier New", monospace';
+        ctx.fillStyle = '#ffeb3b';
+        ctx.fillText('ELIGE UN MODO PARA EMPEZAR (HAZ CLIC PARA ESCUCHAR LA MÚSICA)', cx, 676);
+      }
+    }
+
     function drawTopHUD() {
       ctx.fillStyle = '#050608';
       ctx.fillRect(0, 0, canvas.width, TOP_HUD_H);
@@ -884,14 +1489,11 @@
       ctx.fillText(`HIGH ${highScore}`, 10, 20);
 
       ctx.fillStyle = '#ffeb3b';
-      ctx.textAlign = 'left';
       ctx.fillText(`${score}`, 148, 20);
 
       ctx.fillStyle = '#00e5ff';
-      ctx.textAlign = 'left';
       ctx.fillText(`NV.${level}`, 232, 20);
 
-      // Dibuja todas las frutas restantes del nivel en la barra superior
       levelFruitPool.forEach((fruitCfg, idx) => {
         const fx = canvas.width - 20 - idx * 32;
         drawPixelMatrix(fruitCfg.art, fx, 20, 2, FRUIT_PALETTE);
@@ -903,7 +1505,6 @@
       const flashWhite = state === 'LEVEL_CLEAR' && Math.floor(animClock * 8) % 2 === 0;
       const outerColor = flashWhite ? '#ffffff' : '#2638ff';
       const innerColor = flashWhite ? '#90caf9' : '#131d8c';
-
       const isWall = (r, c) => r >= 0 && r < ROWS && c >= 0 && c < COLS && map[r][c] === 1;
 
       for (let r = 0; r < ROWS; r++) {
@@ -917,7 +1518,6 @@
             const botW = isWall(r + 1, c);
             const leftW = isWall(r, c - 1);
             const rightW = isWall(r, c + 1);
-
             const m = 6;
             const x0 = x + (leftW ? 0 : m);
             const x1 = x + TILE - (rightW ? 0 : m);
@@ -925,7 +1525,6 @@
             const y1 = y + TILE - (botW ? 0 : m);
 
             ctx.lineWidth = 2;
-
             ctx.strokeStyle = outerColor;
             ctx.beginPath();
             if (!topW) { ctx.moveTo(x0, y0 + 1); ctx.lineTo(x1, y0 + 1); }
@@ -945,24 +1544,16 @@
             ctx.strokeStyle = outerColor;
             ctx.beginPath();
             if (topW && leftW && !isWall(r - 1, c - 1)) {
-              ctx.moveTo(x + 1, y + m);
-              ctx.lineTo(x + m, y + m);
-              ctx.lineTo(x + m, y + 1);
+              ctx.moveTo(x + 1, y + m); ctx.lineTo(x + m, y + m); ctx.lineTo(x + m, y + 1);
             }
             if (topW && rightW && !isWall(r - 1, c + 1)) {
-              ctx.moveTo(x + TILE - 1, y + m);
-              ctx.lineTo(x + TILE - m, y + m);
-              ctx.lineTo(x + TILE - m, y + 1);
+              ctx.moveTo(x + TILE - 1, y + m); ctx.lineTo(x + TILE - m, y + m); ctx.lineTo(x + TILE - m, y + 1);
             }
             if (botW && leftW && !isWall(r + 1, c - 1)) {
-              ctx.moveTo(x + 1, y + TILE - m);
-              ctx.lineTo(x + m, y + TILE - m);
-              ctx.lineTo(x + m, y + TILE - 1);
+              ctx.moveTo(x + 1, y + TILE - m); ctx.lineTo(x + m, y + TILE - m); ctx.lineTo(x + m, y + TILE - 1);
             }
             if (botW && rightW && !isWall(r + 1, c + 1)) {
-              ctx.moveTo(x + TILE - 1, y + TILE - m);
-              ctx.lineTo(x + TILE - m, y + TILE - m);
-              ctx.lineTo(x + TILE - m, y + TILE - 1);
+              ctx.moveTo(x + TILE - 1, y + TILE - m); ctx.lineTo(x + TILE - m, y + TILE - m); ctx.lineTo(x + TILE - m, y + TILE - 1);
             }
             ctx.stroke();
           } else if (cell === 4) {
@@ -983,12 +1574,9 @@
       }
     }
 
-    function drawPacmanSprite(cx, cy, facing, mouthOpenRatio) {
-      const r = 11;
-      const p = 2;
+    function drawPacmanSprite(cx, cy, facing, mouthOpenRatio, r = 11, p = 2) {
       const angle = facing.angle;
       const maxMouth = 0.62 * mouthOpenRatio;
-
       ctx.fillStyle = '#ffea00';
       for (let dy = -r; dy <= r; dy += p) {
         for (let dx = -r; dx <= r; dx += p) {
@@ -1007,11 +1595,9 @@
 
     function drawGhosts() {
       const frame = Math.floor(animClock * 8) % 2 === 0 ? SPRITE_GHOST_1 : SPRITE_GHOST_2;
-
       ghosts.forEach(ghost => {
         const cx = ghost.px;
         const cy = TOP_HUD_H + ghost.py;
-
         if (ghost.eaten) {
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(cx - 7, cy - 5, 5, 6);
@@ -1021,7 +1607,6 @@
           ctx.fillRect(cx + 3 + ghost.dir.x * 2, cy - 3 + ghost.dir.y * 2, 3, 3);
           return;
         }
-
         if (ghost.frightened) {
           const flashing = frightTimer < 2.5 && Math.floor(animClock * 10) % 2 === 0;
           drawPixelMatrix(SPRITE_FRIGHT, cx, cy, 2, {
@@ -1049,16 +1634,17 @@
       const yBase = TOP_HUD_H + ROWS * TILE;
       ctx.fillStyle = '#050608';
       ctx.fillRect(0, yBase, canvas.width, BOT_HUD_H);
-
       for (let i = 0; i < lives; i++) {
         drawPacmanSprite(26 + i * 32, yBase + 22, DIRS.RIGHT, 0.85);
       }
-
       ctx.font = 'bold 12px "Courier New", monospace';
-      ctx.fillStyle = '#8b96ff';
+      ctx.fillStyle = gameMode === 'COMPETITIVE' ? '#00e5ff' : '#8b96ff';
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
-      ctx.fillText(`+1 VIDA C/ ${EXTRA_LIFE_STEP} PTS`, canvas.width - 12, yBase + 22);
+      const label = gameMode === 'COMPETITIVE'
+        ? `COMP: ${currentPlayerName}  |  +1 VIDA C/ 4000`
+        : `+1 VIDA C/ ${EXTRA_LIFE_STEP} PTS`;
+      ctx.fillText(label, canvas.width - 12, yBase + 22);
     }
 
     function drawCenterBanner(text, color, subtext = '') {
@@ -1070,13 +1656,11 @@
       } else {
         ctx.fillRect(cx - 135, cy - 15, 270, 30);
       }
-
       ctx.font = 'bold 22px "Courier New", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = color;
       ctx.fillText(text, cx, subtext ? cy - 6 : cy);
-
       if (subtext) {
         ctx.font = 'bold 13px "Courier New", monospace';
         ctx.fillStyle = '#ffffff';
@@ -1087,6 +1671,13 @@
     function loop(timestamp) {
       const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000 || 0);
       lastTimestamp = timestamp;
+
+      if (state === 'START') {
+        titleDemoClock += dt;
+        drawStartScreen();
+        requestAnimationFrame(loop);
+        return;
+      }
 
       if (state === 'EAT_PAUSE') {
         stateTimer -= dt;
@@ -1100,7 +1691,10 @@
 
       if (state === 'READY') {
         stateTimer -= dt;
-        if (stateTimer <= 0) state = 'PLAYING';
+        if (stateTimer <= 0) {
+          state = 'PLAYING';
+          startGhostSiren();
+        }
       } else if (state === 'PLAYING') {
         updateGameplay(dt);
       } else if (state === 'LEVEL_CLEAR') {
@@ -1108,7 +1702,7 @@
         if (stateTimer <= 0) {
           level++;
           buildLevelMap();
-          resetPositions(true);
+          resetPositions(true, true);
         }
       }
 
@@ -1149,13 +1743,17 @@
       } else if (state === 'LEVEL_CLEAR') {
         drawCenterBanner(`NIVEL ${level} COMPLETO!`, '#00ff88');
       } else if (state === 'GAMEOVER') {
-        drawCenterBanner('GAME OVER', '#ff1744');
+        drawCenterBanner('GAME OVER', '#ff1744', `PUNTAJE: ${score}`);
       }
 
       requestAnimationFrame(loop);
     }
 
     window.addEventListener('keydown', e => {
+      if (document.activeElement === playerNameInput) {
+        if (e.key === 'Enter') confirmNameBtn.click();
+        return;
+      }
       const k = e.key.toLowerCase();
       if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) {
         e.preventDefault();
@@ -1164,7 +1762,7 @@
         togglePause();
         return;
       }
-      if (state === 'PAUSED') return;
+      if (state === 'PAUSED' || state === 'START' || state === 'GAMEOVER') return;
 
       if (k === 'w' || k === 'arrowup') pacman.nextDir = DIRS.UP;
       if (k === 's' || k === 'arrowdown') pacman.nextDir = DIRS.DOWN;
@@ -1172,10 +1770,24 @@
       if (k === 'd' || k === 'arrowright') pacman.nextDir = DIRS.RIGHT;
     });
 
+    playSoloBtn.addEventListener('click', () => startNewGame('SOLO'));
+    playCompBtn.addEventListener('click', openCompetitiveModal);
+    confirmNameBtn.addEventListener('click', () => {
+      const val = playerNameInput.value.trim().toUpperCase();
+      currentPlayerName = val || 'JUGADOR';
+      startNewGame('COMPETITIVE');
+    });
+    cancelNameBtn.addEventListener('click', () => {
+      nameModal.classList.add('hidden');
+    });
+    retryBtn.addEventListener('click', () => startNewGame(gameMode));
+    homeBtn.addEventListener('click', goToStartScreen);
     pauseBtn.addEventListener('click', togglePause);
-    restartBtn.addEventListener('click', startNewGame);
+    soundBtn.addEventListener('click', toggleSound);
+    restartBtn.addEventListener('click', () => startNewGame(gameMode));
 
-    startNewGame();
+    buildLevelMap();
+    goToStartScreen();
     requestAnimationFrame(loop);
   </script>
 </body>
